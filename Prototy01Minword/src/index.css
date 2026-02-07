@@ -1,0 +1,207 @@
+/* ═══════════════════════════════════════════════
+   MinWord – minimal layout‑editor styles
+   ═══════════════════════════════════════════════ */
+
+/* ── Reset ───────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #e8e8e8;
+  min-height: 100vh;
+}
+
+/* ── App root ────────────────────────────────── */
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ── Toolbar ─────────────────────────────────── */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.toolbar-title {
+  font-weight: 600;
+  margin-right: auto;
+}
+
+.toolbar button {
+  padding: 4px 12px;
+  border: 1px solid #666;
+  border-radius: 4px;
+  background: #444;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.toolbar button:hover {
+  background: #555;
+}
+
+.toolbar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Document sheet ──────────────────────────── */
+
+.document-sheet {
+  width: 816px;            /* ≈ US Letter at 96 dpi */
+  height: 1056px;
+  margin: 24px auto;
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Layout group ────────────────────────────── */
+
+.layout-group {
+  min-height: 0;
+}
+
+.layout-group.layout-row {
+  min-height: 0;
+}
+
+/* ── Section wrapper ─────────────────────────── */
+
+.section-wrapper {
+  border: 1px solid transparent;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  transition: opacity 0.15s, border-color 0.15s;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.section-wrapper.selected {
+  border: 1px solid #4a90d9;
+}
+
+.section-wrapper.dragging {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+/* ── Drag handle ─────────────────────────────── */
+
+.section-drag-handle {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 0;
+  height: fit-content;
+  gap: 6px;
+  padding: 2px 6px;
+  cursor: grab;
+  user-select: none;
+  font-size: 13px;
+  color: #888;
+  background: rgba(74, 144, 217, 0.06);
+}
+
+.section-drag-handle:active {
+  cursor: grabbing;
+}
+
+.section-badge {
+  font-size: 11px;
+  background: #e8e8f8;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+/* ── Flex section inner ──────────────────────── */
+
+.flex-section-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.flex-inner-group {
+  min-height: 0;
+  min-width: 0;
+}
+
+.flex-element-wrapper {
+  border: 1px solid transparent;
+}
+
+/* ── Free section inner ──────────────────────── */
+
+.free-section-inner {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ── Text element ────────────────────────────── */
+
+.text-element {
+  outline: none;
+}
+
+.text-element:focus {
+  border: 1px solid #90b0d9 !important;
+  background: #f0f6ff;
+}
+
+/* ── Layer controls ──────────────────────────── */
+
+.layer-controls button {
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.layer-controls button:hover {
+  background: #eee;
+}
+
+/* ── JSON panel ──────────────────────────────── */
+
+.json-panel {
+  width: 816px;
+  margin: 0 auto 32px;
+  padding: 16px;
+  background: #1e1e2e;
+  color: #a6e3a1;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  font-size: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  max-height: 50vh;
+  overflow-y: auto;
+}
