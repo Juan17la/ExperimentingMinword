@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editor visual - Prototipo A4</title>
+    <style>
+        /* Reset */
+        * { box-sizing: border-box; }
+        html,body { height:100%; margin:0; font-family: Arial, Helvetica, sans-serif; background:#e6e9ee; }
+
+        /* Toolbar */
+        .toolbar { position:fixed; left:50%; transform:translateX(-50%); top:12px; background: #fff; padding:8px 12px; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,.12); z-index:1000 }
+        .toolbar button { margin-right:8px; padding:6px 10px; cursor:pointer }
+
+        /* Stage centers the sheet */
+        .stage { width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:40px 20px; }
+
+        /* Simulación A4: usamos mm para proporción real aproximada */
+        .sheet {
+            width:210mm; height:297mm; background:#fff; box-shadow:0 8px 20px rgba(0,0,0,0.16); position:relative; overflow:hidden;
+            border:1px solid rgba(0,0,0,.06);
+        }
+
+        /* Contenedor que alojará sections (position:relative ya en sheet) */
+        .sheet .canvas { position:relative; width:100%; height:100%; }
+
+        /* Section básico */
+        .section {
+            position:absolute; background: #fcfdff; border:1px solid #cfd8e3; border-radius:4px; min-width:120px; min-height:60px; box-shadow:0 2px 6px rgba(0,0,0,.06);
+            overflow:visible;
+        }
+        .section .header { background:#f1f5f9; padding:6px 8px; cursor:move; border-bottom:1px dashed rgba(0,0,0,.04); user-select:none }
+        .section .content { position:relative; padding:8px; min-height:40px }
+
+        /* Bloques de texto */
+        .text-block { display:inline-block; padding:6px; background:transparent; border-radius:3px; cursor:move; }
+        .text-block[contenteditable] { outline:none; }
+
+        /* Selección */
+        .selected { box-shadow:0 0 0 3px rgba(59,130,246,0.12) !important; border-color:#3b82f6 !important }
+        .text-block.selected { border:1px dashed #3b82f6; }
+
+        /* Cursor helpers */
+        .draggable { cursor:move }
+
+        /* Small helpers */
+        .hint { color:#60708a; font-size:12px }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <button id="btnNewSection">Nueva sección</button>
+        <button id="btnAddText">Agregar texto</button>
+        <button id="btnSave">Guardar layout (JSON)</button>
+        <span class="hint">Click elemento = seleccionar • Arrastre para mover • Doble click para editar texto</span>
+    </div>
+
+    <div class="stage">
+        <div class="sheet" id="sheet">
+            <div class="canvas" id="canvas"></div>
+        </div>
+    </div>
+
+    <script src="scripts/elements.js"></script>
+    <script src="scripts/index.js"></script>
+</body>
+</html>
